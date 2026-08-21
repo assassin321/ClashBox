@@ -80,28 +80,50 @@ jobs:
         with:
           fetch-depth: 0
 
+      # ===== 修改点1: 安全地获取版本号 =====
       - name: Set Version
         if: env.RESULT == 'all_success'
         id: set_version
         shell: bash
         run: |
-          VERSION=$(git describe --tags --abbrev=0)
+          # 如果存在 tag，取最新的；否则用 git rev-parse --short HEAD 或 fallback
+          if git describe --tags --abbrev=0 > /dev/null 2>&1; then
+            VERSION=$(git describe --tags --abbrev=0)
+          else
+            # 没有 tag 时，用短哈希或自定义初始版本
+            VERSION="v0.0.1"
+            echo "No tags found, using initial version: $VERSION"
+          fi
           echo "VERSION=$VERSION" >> $GITHUB_ENV
+          echo "Version set to: $VERSION"
 
-      - name: Get Previous Release Tag (latest official release)
+      # ===== 修改点2: 安全地获取上一个 Release 标签 =====
+      - name: Get Previous Release Tag
         if: env.RESULT == 'all_success'
         id: get_latest_release
         shell: bash
         run: |
-          LATEST_TAG=$(curl -s -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
-            https://api.github.com/repos/${{ github.repository }}/releases/latest | jq -r .tag_name)
-          echo "PREV_TAG=$LATEST_TAG" >> $GITHUB_ENV
+          # 尝试获取 latest release，如果失败或返回 null，则设为空字符串
+          RESPONSE=$(curl -s -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+            https://api.github.com/repos/${{ github.repository }}/releases/latest)
+          
+          LATEST_TAG=$(echo "$RESPONSE" | jq -r '.tag_name // empty')
+          
+          # 如果 LATEST_TAG 是 "null" 字符串或空，转为空字符串
+          if [[ "$LATEST_TAG" == "null" || -z "$LATEST_TAG" ]]; then
+            echo "No previous release found. This is the first release."
+            echo "PREV_TAG=" >> $GITHUB_ENV
+          else
+            echo "Previous release tag: $LATEST_TAG"
+            echo "PREV_TAG=$LATEST_TAG" >> $GITHUB_ENV
+          fi
 
+      # ===== 修改点3: 修复 changelog 生成逻辑 =====
       - name: Generate Sorted & Deduplicated Changelog
         if: env.RESULT == 'all_success'
         shell: bash
         run: |
-          echo "Generating changelog between $PREV_TAG and $VERSION"
+          echo "Generating changelog between '${PREV_TAG:-<first release>}' and $VERSION"
           
           # 定义类型优先级
           declare -A type_order=(
@@ -119,8 +141,15 @@ jobs:
             [ci]=12
           )
           
-          # 获取所有提交，按时间顺序反转（老的在前）
-          git log "$PREV_TAG..$VERSION" --pretty=format:"%H %s" --date-order | tac > all_commits.txt
+          # ===== 核心修复：处理首次发布 =====
+          if [[ -z "$PREV_TAG" ]]; then
+            echo "First release — collecting all commits up to $VERSION"
+            # 获取仓库第一个 commit
+            FIRST_COMMIT=$(git rev-list --max-parents=0 HEAD)
+            git log "$FIRST_COMMIT..$VERSION" --pretty=format:"%H %s" --date-order > all_commits.txt
+          else
+            git log "$PREV_TAG..$VERSION" --pretty=format:"%H %s" --date-order | tac > all_commits.txt
+          fi
           
           # 使用 commit message 去重（只保留第一次出现的）
           declare -A seen_messages
@@ -159,7 +188,6 @@ jobs:
             cat changelog.txt
             echo "EOF"
           } >> $GITHUB_ENV
-
 
       - name: Create GitHub Release
         if: env.RESULT == 'all_success'
