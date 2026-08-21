@@ -1,0 +1,263 @@
+language: Русский
+lang: ru
+
+nav:
+  home: Главная
+  setting: Настройки
+  proxies: Прокси
+  profiles: Профили
+
+rules:
+  rule: Правило
+  global: Глобальный
+  direct: Прямой
+  rule-switch: Переключено в режим Правил
+  global-switch: Переключено в Глобальный режим
+  direct-switch: Переключено в Прямой режим
+
+no-profile-warning: Пожалуйста, добавьте профиль, а затем откройте Tun
+select-profile-warning: Пожалуйста, выберите профиль, а затем откройте Tun
+proxy-switch: Прокси
+proxy-switch-on: Прокси ВКЛЮЧЕН
+proxy-switch-off: Прокси ВЫКЛЮЧЕН
+tun-switch: Tun
+tun-switch-on: Tun ВКЛЮЧЕН
+tun-switch-off: Tun ВЫКЛЮЧЕН
+tun-warning: Для режима Tun требуются права администратора
+tun-auth-tip: Для включения TUN требуется авторизация.
+
+sec-nav:
+  rule: Правило
+  conn: Соединения
+  log: Журнал
+  crawl: Сканирование
+
+delete: Удалить
+confirm: Подтвердить
+cancel: Отмена
+on: ВКЛ
+off: ВЫКЛ
+refresh: Обновить
+add: Добавить
+edit: Редактировать
+quit: Выйти
+theme: Тема
+mini: Свернуть
+max: Развернуть
+restore: Восстановить
+close: Закрыть
+minus: Свернуть в трей
+save: Сохранить
+copy:
+  title: Копировать
+  success: Успешно скопировано
+  fail: Не удалось скопировать
+switch:
+  ing: Переключение...
+  success: Переключено успешно
+search: Поиск прокси
+
+drag:
+  hear: Перетащите профиль сюда для импорта
+  size: Разрешён импорт только одного файла
+  add: Импортируется...
+  success: Импорт успешно завершён
+  select: Нажмите здесь чтобы выбрать
+
+home:
+  download: Загрузка
+  upload: Отправка
+  memory: Память
+  web:
+    title: Тестирование сайта
+    edit: Название сайта
+    src: Иконка сайта (Base64 или URL)
+    test: URL для тестирования сайта
+    edit-tip: Название сайта не может быть пустым
+    src-tip: Иконка сайта не может быть пустой
+    test-tip: Ошибка формата тестового адреса сайта
+    success: Операция успешна
+    loading: Идёт тестирование сайта...
+    timeout: Т/О
+    wait: DUT
+  ip:
+    title: IP [FYI]
+    real: Реальный IP
+    city: Город
+    country: Страна
+    isp: Провайдер
+    asn: ASN
+    time-zone: Часовой пояс
+  system:
+    title: Система
+    os: ОС
+    runtime: Время работы
+    startup: Автозапуск
+    service: Режим службы
+    admin: Администратор
+    port: Смешанный порт
+    version: ClashBox
+    day: День
+
+setting:
+  title: Настройки
+  mihomo:
+    port: Смешанный порт
+    port-error: Номер порта должен быть больше 0 и меньше 65535
+    dns: DNS-переопределение
+    lan: ЛВС
+    bindAddress: Привязать адрес
+    bind-error: Неверный адрес
+  px:
+    auth: Совет по аутентификации
+    startup: Автозапуск
+    dir: Конфиг
+    open: Открыть
+    change: Изменять
+    change-title: Выберите каталог конфигурации
+    change-warn: Путь не должен содержать "ClashBox-V3"
+    change-loading: Разработка каталога продолжается...
+    import: Импортировать
+    export: Экспортировать
+    update: Обновить
+    check: Проверить
+
+proxies:
+  title: Прокси
+  test: Тест задержки
+  hide-on: Показывать плохие узлы
+  hide-off: Скрывать плохие узлы
+  sort-on: Сортировать по умолчанию
+  sort-off: Сортировать по задержке
+  vertical-on: Переключить группировку на горизонтальную
+  vertical-off: Переключить группировку на выпадающую
+  direct: В настоящее время прямой режим
+  loading: Тестирование...
+
+profiles:
+  title: Профили
+  add: Добавить
+  paste: Импорт из буфера обмена
+  open: Импорт из файла
+  available: Доступно
+  use: Используется
+  expire: Истекает
+  update: Обновить
+  placeholder: Подписка, ShareLink, Yaml, Base64, Json
+  home: Перейти на страницу подписки
+  support: Перейти на страницу поддержки
+  del-tip: Используется, нельзя удалить
+  edit:
+    title: Название
+    url: URL
+    update: Интервал обновления (часы)
+    template: Шаблон группировки правил
+    title-tip: Название не может быть пустым
+    url-tip: URL не может быть пустым
+    url-error: Неверный формат URL
+    update-tip: Интервал обновления должен быть больше 0 и меньше 128
+    success: Успешно изменено
+  refresh:
+    ing: Обновление...
+    success: Успешно обновлено
+  switch:
+    ing: Переключение...
+    success: Переключено успешно
+  deeplink:
+    importing: Импорт профиля...
+    import-success: Профиль успешно импортирован
+    import-failed: Не удалось импортировать профиль
+    invalid-url: Неверный URL профиля
+    invalid-url-format: Неверный формат URL, должен быть HTTP или HTTPS
+
+rule:
+  title: Правило
+  success: Успешно сохранено
+  now:
+    title: Текущие правила
+    search: Поиск по содержимому
+    type: Тип
+    payload: Содержимое
+    proxy: Прокси
+  group:
+    title: Единые правила
+    model: Выберите шаблон
+    m0: Неиспользуемый
+    m1: По умолчанию
+    m2: Мульти-национальный
+    m3: Мульти-полный
+    reset: Сбросить
+    test: Тест
+    test-success : Тест успешно пройден
+    save-ing: Сохранение...
+    switch:
+      ing: Переключение...
+      success: Переключено успешно
+    add:
+      title: Шаблон заголовка
+      placeholder: Заголовок нельзя изменить после добавления
+      tip: Содержимое шаблона не может быть пустым
+      success: Добавлено успешно
+    delete:
+      success: Удалено успешно
+  ignore:
+    title: Игнорируемые домены
+    tip: Разделяйте по строкам
+    place: Введите здесь
+
+connections:
+  title: Соединения
+  search: Поиск хоста
+  close: Закрыть все
+  host: Хост
+  download: Загрузка
+  upload: Отправка
+  rule: Правило
+  chains: Цепи
+
+log:
+  title: Журнал
+  search: Поиск
+
+dns:
+  title: DNS-переопределение
+  success: Успешно сохранено
+
+bg:
+  default: По умолчанию
+  harbor: Гавань
+  gradient: Градиент
+  sea: Безмятежный
+  women: Девушка
+  stars: Звёздный
+  handle: Приставка
+  comics: Комиксы
+  game: Игры
+  random: Случайный
+
+tray:
+  show: Показать окно
+  rule: Правило
+  global: Глобальный
+  direct: Прямой
+  profiles: Профили
+  proxy: Прокси
+  tun: TUN
+  quit: Выйти
+
+shortcut:
+  title: Горячие клавиши
+  describe: Описание функций
+  app:
+    title: Горячие клавиши приложения
+    on: Включить горячие клавиши
+  global:
+    title: Глобальные горячие клавиши
+    on: Включить глобальные горячие клавиши
+  null: Пусто
+  show: Показать
+  hide: Скрыть
+  double: Сочетание клавиш не может быть одиночным
+  three: Глобальные клавиши должны состоять из 3 и более символов
+  success: Регистрация прошла успешно
+  error: Ошибка регистрации-возможно, занято или неверный формат
