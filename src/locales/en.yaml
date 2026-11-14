@@ -1,0 +1,266 @@
+language: English
+lang: en
+
+nav:
+  home: Home
+  setting: Setting
+  proxies: Proxies
+  profiles: Profiles
+
+rules:
+  rule: Rule
+  global: Global
+  direct: Direct
+  rule-switch: Switched to Rule mode
+  global-switch: Switched to Global mode
+  direct-switch: Switched to Direct mode
+
+no-profile-warning: Please add the profile and then open Tun
+select-profile-warning: Please select the profile and then open Tun
+proxy-switch: Proxy
+proxy-switch-on: Proxy is ON
+proxy-switch-off: Proxy is OFF
+tun-switch: Tun
+tun-switch-on: Tun is ON
+tun-switch-off: Tun is OFF
+tun-warning: The tun mode requires administrator privileges
+tun-auth-tip: Px requires authorization to enable TUN.
+
+sec-nav:
+  rule: Rule
+  conn: Connections
+  log: Log
+  crawl: Crawl
+
+modify: Modify
+delete: Delete
+confirm: Confirm
+cancel: Cancel
+on: ON
+off: OFF
+refresh: Refresh
+add: Add
+edit: Edit
+quit: Quit
+theme: Theme
+mini: Minimize
+max: Maximize
+restore: Restore
+close: Close
+minus: Minus to tray
+save: Save
+copy:
+  title: Copy
+  success: Copy success
+  fail: Copy failed
+switch:
+  ing: Switching...
+  success: Switch success
+search: Search proxy
+
+drag:
+  hear: Drag the profile here to import
+  size: Only allowed to import single file
+  add: Importing...
+  success: Import Success
+  select: Click here to select
+
+home:
+  download: Download
+  upload: Upload
+  memory: Memory
+  web:
+    title: Website Testing
+    edit: Website Title
+    src: Website Icon (Base64 or URL)
+    test: Website Testing URL
+    edit-tip: Website title cannot be empty
+    src-tip: Website icon cannot be empty
+    test-tip: Website test address format error
+    success: Operation success
+    loading: Website Testing...
+    timeout: T/O
+    wait: DUT
+  ip:
+    title: IP [FYI]
+    real: Real IP
+    city: City
+    country: Country
+    isp: ISP
+    asn: ASN
+    time-zone: T-Zone
+  system:
+    title: System
+    os: OS
+    runtime: Runtime
+    startup: Boot Startup
+    service: Service Mode
+    admin: Admin
+    port: Mixed-Port
+    version: ClashBox
+    day: Day
+
+setting:
+  title: Setting
+  mihomo:
+    port: Mixed-Port
+    port-error: The port number must be greater than 0 and less than 65535
+    dns: DNS Override
+    lan: LAN
+    bindAddress: Bind Address
+    bind-error: Wrong address
+  px:
+    auth: Auth Tip
+    startup: Boot Startup
+    dir: Config
+    open: Open
+    change: Change
+    change-title: Select config directory
+    change-warn: The path must not contain "ClashBox-V3"
+    change-loading: Directory is being moved...
+    import: Import
+    export: Export
+    update: Update
+    check: Check
+
+proxies:
+  title: Proxies
+  test: Latency Test
+  locate: Locate current node
+  hide-on: Display bad nodes 
+  hide-off: Hide bad nodes
+  sort-on: Sort by default
+  sort-off: Sort by latency
+  vertical-on: Switch grouping to left-right style
+  vertical-off: Switch grouping to drop-down style
+  direct: Currently in direct mode
+  loading: Testing...
+
+profiles:
+  title: Profiles
+  add: Add
+  paste: Import from Clipboard
+  open: Import from file
+  locate: Locate active profile
+  available: Available
+  use: Used
+  expire: Expiration
+  update: Update
+  placeholder: Subscription, ShareLink, Yaml, Base64, Json
+  home: Visit the Subscription Home Page
+  support: Visit the Support Page
+  del-tip: In use, cannot be deleted
+  edit:
+    title: Title
+    url: URL
+    update: Update Interval (hour)
+    template: Rule Grouping Template
+    title-tip: The title cannot be empty
+    url-tip: The URL cannot be empty
+    url-error: Wrong URL format
+    update-tip: The update interval must be greater than 0 and less than 128
+    success: Edit Success
+  refresh:
+    ing: Updating...
+    success: Update Success
+  switch:
+    ing: Switching...
+    success: Switch success
+  deeplink:
+    importing: Importing profile...
+    import-success: Profile imported successfully
+    import-failed: Failed to import profile
+    invalid-url: Invalid profile URL
+    invalid-url-format: Invalid URL format, must be HTTP or HTTPS
+
+rule:
+  title: Rule
+  success: Save success
+  now:
+    title: View current rules
+    search: Search payload
+    type: Type
+    payload: Payload
+    proxy: Proxy
+  group:
+    title: Unified rule grouping
+    model: Choose a template
+    m0: Unused
+    m1: Default
+    m2: Multi-national
+    m3: Multi-full
+    reset: Reset
+    test: Test
+    test-success : Test success
+    save-ing: Saving...
+    switch:
+      ing: Switching...
+      success: Switch success
+    add:
+      title: Template Title
+      placeholder: Title cannot be changed after adding
+      tip: The template content cannot be empty
+      success: Add success
+    delete:
+      success: Delete success
+  ignore:
+    title: Ignore these domains
+    tip: Split by row
+    place: Type Here
+
+connections:
+  title: Connections
+  search: Search host
+  close: Close all
+  host: Host
+  download: Download
+  upload: Upload
+  rule: Rule
+  chains: Chains
+
+log:
+  title: Log
+  search: Search
+
+dns:
+  title: DNS Override
+  success: Save success
+
+bg:
+  default: Default
+  harbor: Harbor
+  gradient: Gradient
+  sea: Serene
+  women: Serious
+  stars: Starry
+  handle: Handle
+  comics: Comics
+  game: Game
+  random: Random
+
+tray:
+  show: Show window
+  rule: Rule
+  global: Global
+  direct: Direct
+  profiles: Profiles
+  proxy: Proxy
+  tun: TUN
+  quit: Quit
+
+shortcut:
+  title: Shortcuts
+  describe: Function Description
+  app:
+    title: App Shortcuts
+    on: Enable Shortcuts
+  global:
+    title: Global Shortcuts
+    on: Enable Global Shortcuts
+  null: None
+  show: Show
+  hide: Hide
+  double: Single-key shortcuts are not allowed
+  three: Global shortcuts must contain at least 3 keys
+  success: Registered successfully
+  error: Registration failed, may be already in use or invalid format
