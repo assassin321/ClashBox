@@ -1,7 +1,7 @@
 const isWindows = process.platform === 'win32';
 
 module.exports = {
-    appId: 'com.snakem982.clashbox',
+    appId: 'com.assassin321.clashbox',
     productName: 'ClashBox',
     asar: true,
     electronLanguages: ['en-US', 'zh-CN', 'ru'],
@@ -62,7 +62,7 @@ module.exports = {
     linux: {
         icon: 'build/appicon.png',
         category: 'Network',
-        maintainer: 'snakem982 <127644738+snakem982@users.noreply.github.com>',
+        maintainer: 'assassin321 <assassin321@users.noreply.github.com>',
         target: ['deb', 'rpm', 'pacman'],
         artifactName: 'ClashBox-v${version}-linux-${arch}.${ext}',
     },
@@ -70,7 +70,7 @@ module.exports = {
         mimeTypes: ['x-scheme-handler/clashbox'],
     },
     rpm: {
-        vendor: 'snakem982',
+        vendor: 'assassin321',
         compression: 'gzip',
     },
     pacman: {
